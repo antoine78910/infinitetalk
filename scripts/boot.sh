@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Machine entrypoint. Start command:
-#   bash -c "git clone --depth 1 https://github.com/antoine78910/infinitetalk /opt/infinitetalk && bash /opt/infinitetalk/scripts/boot.sh"
+# Machine entrypoint. Start command (set by the MassContent server; rm first so a restarted container clones again):
+#   bash -c "rm -rf /opt/infinitetalk && git clone --depth 1 https://github.com/antoine78910/infinitetalk /opt/infinitetalk && bash /opt/infinitetalk/scripts/boot.sh"
 # Serves /workspace/logs (and nothing else) on :8189, runs setup-prod.sh, then the worker loop.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
